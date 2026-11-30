@@ -1,0 +1,33 @@
+# Session 08 - Thực hành Testnet, Kết nối Ví & Tổng kết Phase 1
+
+- Student: Trần Bảo Châu
+- GitHub: @Chauvv58
+- Submitted: 2026-11-30
+- Commit: https://github.com/Chauvv58/devlock-bootcamp
+
+## 1. Summary
+
+Trong buổi học cuối cùng của Phase 1, mình đã trực tiếp thực hành quy trình thao tác cơ bản trên mạng thử nghiệm (Testnet): tạo ví testnet, nhận token miễn phí từ faucet, gửi giao dịch on-chain, kiểm tra chi tiết giao dịch trên trình khám phá khối (Block Explorer) và kết nối ví vào một ứng dụng phi tập trung (dApp) đơn giản. Buổi học cũng kết thúc bằng phần tổng kết toàn bộ kiến thức Phase 1, giải đáp thắc mắc (Q&A) và giới thiệu lộ trình cho Phase 2.
+
+## 2. Topic notes
+
+- **Ví Testnet & Faucet:** Ví testnet (ví dụ MetaMask chuyển sang mạng Sepolia hoặc Holesky) sử dụng cơ chế cặp khóa mật mã giống hệt mạng chính (Mainnet) nhưng dùng token thử nghiệm không có giá trị tiền thật, giúp lập trình viên và người dùng thử nghiệm an toàn. Faucet là công cụ phát token testnet miễn phí dùng để trả phí gas khi thực hiện giao dịch thử nghiệm.
+- **Gửi giao dịch & Kiểm tra trên Block Explorer:** Mỗi giao dịch được gửi lên mạng lưới sẽ tạo ra một mã định danh duy nhất gọi là Transaction Hash (`TxHash`). Thông qua Block Explorer (như [Etherscan Sepolia](https://sepolia.etherscan.io/)), người dùng có thể tra cứu trạng thái giao dịch (Success/Pending/Failed), số block xác nhận, địa chỉ ví gửi/nhận, số lượng token chuyển và mức phí gas đã tiêu thụ.
+- **Kết nối ví vào dApp (Connect Wallet):** Các ứng dụng Web3 giao tiếp với ví trình duyệt thông qua chuẩn EIP-1193 (`window.ethereum`) hoặc các thư viện như [wagmi](https://wagmi.sh/) / [ethers.js](https://docs.ethers.org/) để yêu cầu quyền truy cập địa chỉ ví (`eth_requestAccounts`), nhận diện mạng lưới (Chain ID) và gửi yêu cầu ký giao dịch trực tiếp từ người dùng.
+- **Tổng kết Phase 1 & Giới thiệu Phase 2:** Phase 1 đã giúp nắm vững nền tảng tư duy về kiến trúc Blockchain, Smart Contract, các loại tài sản số và hệ sinh thái Web3. Phase 2 sẽ chuyển trọng tâm sang kỹ thuật chuyên sâu và thực hành xây dựng ứng dụng[cite: 1].
+
+## 3. Work completed
+
+- Tạo và cấu hình tài khoản ví mới trên mạng thử nghiệm (Testnet).
+- Yêu cầu và nhận token thử nghiệm thành công từ trang Faucet.
+- Thực hiện gửi một giao dịch chuyển token sang địa chỉ ví khác và lưu lại mã `TxHash`.
+- Tra cứu `TxHash` trên Block Explorer để kiểm tra trạng thái xác nhận và phí gas.
+- Kết nối ví testnet vào giao diện một dApp đơn giản và xác nhận quyền truy cập[cite: 1].
+
+```text
+# Quy trình thực hành Testnet đã thực hiện:
+1. Tạo ví Testnet        -> Sao chép địa chỉ ví công khai (0x...)
+2. Nhận token Faucet     -> Kiểm tra số dư token thử nghiệm > 0
+3. Gửi Transaction       -> Ký xác nhận và phát giao dịch lên mạng
+4. Kiểm tra Explorer     -> Xác nhận trạng thái Success, xem Gas Fee & Block
+5. Connect Wallet (dApp) -> Phê duyệt kết nối ví trên giao diện dApp
